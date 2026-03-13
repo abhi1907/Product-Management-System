@@ -1,0 +1,97 @@
+<div class="orders-container">
+
+    <div class="page-header">
+        <h1>Orders</h1>
+
+        <button class="back-btn" routerLink="/dashboard">
+            ← Back to Dashboard
+        </button>
+    </div>
+
+    <!-- Create Order -->
+    <div class="card">
+
+        <h2>Create Order</h2>
+
+        <div class="form-row">
+
+            <input [(ngModel)]="order.userId" placeholder="User ID">
+
+            <input [(ngModel)]="order.productIds" placeholder="Product ID">
+
+            <input type="number" [(ngModel)]="order.totalAmount" placeholder="Total Amount">
+
+            <button class="primary-btn" (click)="createOrder()">
+                {{editingOrderId ? 'Update Order' : 'Create Order'}}
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Search Order -->
+    <div class="card">
+
+        <h3>Search Order</h3>
+
+        <div class="form-row">
+
+            <input [(ngModel)]="searchOrderId" placeholder="Search Order by ID">
+
+            <button class="primary-btn" (click)="searchOrder()">Search</button>
+
+            <button class="secondary-btn" (click)="loadOrders()">Load Orders</button>
+
+        </div>
+
+    </div>
+
+    <!-- Orders Table -->
+    <div class="card">
+
+        <h2>Orders List</h2>
+
+        <table>
+
+            <tr>
+                <th>Order ID</th>
+                <th>User ID</th>
+                <th>Total Amount</th>
+                <th>Action</th>
+            </tr>
+
+            <tr *ngFor="let o of orders">
+
+                <td>{{o._id}}</td>
+                <td>{{o.userId}}</td>
+                <td>{{o.totalAmount}}</td>
+
+                <td>
+
+                    <button class="edit-btn" (click)="editOrder(o)">Edit</button>
+
+                    <button class="delete-btn" (click)="deleteOrder(o._id)">Delete</button>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+   <div class="pagination">
+
+  <button (click)="prevPage()" [disabled]="page === 1">
+    Prev
+  </button>
+
+  <span>
+    Page {{page}} / {{totalPages}}
+  </span>
+
+  <button (click)="nextPage()" [disabled]="page === totalPages">
+    Next
+  </button>
+
+</div>
+</div>
